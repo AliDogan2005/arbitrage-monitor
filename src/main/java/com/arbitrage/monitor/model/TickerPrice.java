@@ -1,7 +1,7 @@
 package com.arbitrage.monitor.model;
 
 public record TickerPrice (
-    String exchangeNam,
+    String exchange,
     String symbol,
     double price,
     long timestamp
