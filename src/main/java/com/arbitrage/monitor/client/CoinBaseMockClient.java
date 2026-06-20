@@ -1,17 +1,19 @@
 package com.arbitrage.monitor.client;
 
 import com.arbitrage.monitor.model.TickerPrice;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 
 import java.time.Duration;
 
-import static reactor.netty.http.HttpConnectionLiveness.log;
-
+@Slf4j
+@Component
 public class CoinBaseMockClient implements ExchangeWebSocketClient{
 
     @Override
     public Flux<TickerPrice> connect(){
-        log.info("Connecting to Binance Mock WebSocket...");
+        log.info("Connecting to Coinbase Mock WebSocket...");
 
         return Flux.interval(Duration.ofMillis(100))
                 .map(tick -> new TickerPrice(
@@ -23,8 +25,4 @@ public class CoinBaseMockClient implements ExchangeWebSocketClient{
                 .doOnSubscribe(subscription -> log.info("Coinbase stream started"))
                 .share();
     }
-
-
 }
-
-

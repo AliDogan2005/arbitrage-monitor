@@ -1,12 +1,14 @@
 package com.arbitrage.monitor.client;
 
 import com.arbitrage.monitor.model.TickerPrice;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 
 import java.time.Duration;
 
-import static reactor.netty.http.HttpConnectionLiveness.log;
-
+@Slf4j
+@Component
 public class BinanceMockClient implements ExchangeWebSocketClient{
 
     @Override
